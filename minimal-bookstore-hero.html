@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimal Bookstore Hero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 5%;
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 400;
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #333;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 5%;
+            min-height: 85vh;
+            background-color: #fafafa;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 3rem;
+        }
+
+        .text-section {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #666;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            max-width: 500px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .search-dropdown {
+            padding: 0.8rem 1rem;
+            border: none;
+            background: #f8f8f8;
+            color: #666;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-button {
+            padding: 0.8rem 1.25rem;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .books-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .book {
+            width: 140px;
+            height: 200px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .book.paris {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+        }
+
+        .book.desert {
+            background: linear-gradient(135deg, #f8cdda, #e6c4a5);
+        }
+
+        .book-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .book-title {
+            font-size: 0.9rem;
+            color: white;
+            text-align: center;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .book-label {
+            position: absolute;
+            bottom: -12px;
+            font-size: 0.8rem;
+            background: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .text-section {
+                margin-bottom: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">BookHaven</div>
+        <div class="nav-links">
+            <a href="#">Books</a>
+            <a href="#">Blog</a>
+            <a href="#">Shop</a>
+            <a href="#">About</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="text-section">
+                <h1>Best Place to Find Your Favorite Books</h1>
+                <p>Discover your next literary adventure with curated collections and personalized recommendations.</p>
+                
+                <div class="search-container">
+                    <div class="search-bar">
+                        <select class="search-dropdown">
+                            <option>All</option>
+                            <option>Fiction</option>
+                            <option>Non-Fiction</option>
+                        </select>
+                        <input type="text" class="search-input" placeholder="Search books...">
+                        <button class="search-button">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="books-section">
+                <div class="book paris">
+                    <div class="book-icon">🗼</div>
+                    <div class="book-title">Paris Chronicles</div>
+                    <div class="book-label">Eiffel Tower</div>
+                </div>
+                
+                <div class="book desert">
+                    <div class="book-icon">🏜️</div>
+                    <div class="book-title">Desert Journey</div>
+                    <div class="book-label">Desert Cover</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
